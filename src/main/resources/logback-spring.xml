@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+    <!--
+        AWS mode: when the "aws" Spring profile is active, application-aws.yml
+        (see that file) supplies real RDS credentials. Shipping these same
+        console logs to CloudWatch Logs from there is a couple of extra lines
+        using software.amazon.awssdk:cloudwatchlogs (already a pom.xml
+        dependency) via a custom Logback appender, or more simply by running
+        the container with the CloudWatch Logs agent / awslogs driver, which
+        is what the README's "AWS mode" section describes. Left out of this
+        file so the service runs with zero AWS setup by default.
+    -->
+</configuration>

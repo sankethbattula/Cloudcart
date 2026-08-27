@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: cloudcart
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/cloudcart}
+    username: ${DB_USERNAME:cloudcart}
+    password: ${DB_PASSWORD:cloudcart}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        # Optimistic-locking retry needs a fresh read on conflict.
+        jdbc:
+          batch_size: 20
+
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.cloudcart: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# CloudWatch appender is only wired up when this app runs with `--spring.profiles.active=aws`
+# and real AWS credentials are available (see README "AWS mode" section).
